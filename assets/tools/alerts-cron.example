@@ -1,0 +1,2 @@
+*/20 * * * * /usr/bin/docker exec -u www-data web-maszmnie php /var/www/html/cenoszukacz/assets/tools/price-alerts-worker.php check >/dev/null 2>&1 || /usr/bin/logger -t cenoszukacz-alerts 'Sprawdzenie alertów zakończyło się błędem'
+15 3 * * * /usr/bin/docker exec -u www-data web-maszmnie php /var/www/html/cenoszukacz/assets/tools/price-alerts-worker.php backup >/dev/null 2>&1 || /usr/bin/logger -t cenoszukacz-alerts 'Kopia bazy alertów zakończyła się błędem'

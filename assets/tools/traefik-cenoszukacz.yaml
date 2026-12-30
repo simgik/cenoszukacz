@@ -1,0 +1,105 @@
+http:
+  routers:
+    cenoszukacz-http:
+      entryPoints:
+        - http
+      rule: Host(`cenoszukacz.maszmnie.pl`)
+      middlewares:
+        - cenoszukacz-https
+      service: webmaszmnie@docker
+    cenoszukacz-https:
+      entryPoints:
+        - https
+      rule: Host(`cenoszukacz.maszmnie.pl`)
+      middlewares:
+        - cenoszukacz-security
+        - cenoszukacz-errors
+        - cenoszukacz-prefix
+      service: webmaszmnie@docker
+      tls:
+        certResolver: letsencrypt
+    cenoszukacz-premium:
+      entryPoints:
+        - https
+      rule: Host(`cenoszukacz.maszmnie.pl`) && (Path(`/premium`) || Path(`/premium/`))
+      middlewares:
+        - cenoszukacz-security
+        - cenoszukacz-premium
+      service: webmaszmnie@docker
+      tls:
+        certResolver: letsencrypt
+    cenoszukacz-admin:
+      entryPoints:
+        - https
+      rule: Host(`cenoszukacz.maszmnie.pl`) && (Path(`/admin`) || Path(`/admin/`))
+      middlewares:
+        - cenoszukacz-security
+        - cenoszukacz-admin
+      service: webmaszmnie@docker
+      tls:
+        certResolver: letsencrypt
+    cenoszukacz-home:
+      entryPoints:
+        - https
+      rule: Host(`cenoszukacz.maszmnie.pl`) && (Path(`/`) || Path(`/index.html`))
+      middlewares:
+        - cenoszukacz-security
+        - cenoszukacz-prefix
+        - cenoszukacz-cache
+      service: webmaszmnie@docker
+      tls:
+        certResolver: letsencrypt
+    cenoszukacz-search:
+      entryPoints:
+        - https
+      rule: Host(`cenoszukacz.maszmnie.pl`) && Path(`/search.php`) && Method(`POST`)
+      middlewares:
+        - cenoszukacz-security
+        - cenoszukacz-search-rate
+        - cenoszukacz-search-concurrency
+        - cenoszukacz-prefix
+      service: webmaszmnie@docker
+      tls:
+        certResolver: letsencrypt
+  middlewares:
+    cenoszukacz-https:
+      redirectScheme:
+        scheme: https
+        permanent: true
+    cenoszukacz-prefix:
+      addPrefix:
+        prefix: /cenoszukacz
+    cenoszukacz-premium:
+      replacePath:
+        path: /cenoszukacz/premium.php
+    cenoszukacz-admin:
+      replacePath:
+        path: /cenoszukacz/admin.php
+    cenoszukacz-errors:
+      errors:
+        status:
+          - "403"
+          - "404"
+        service: webmaszmnie@docker
+        query: /cenoszukacz/przerwa.php?kod={status}
+    cenoszukacz-security:
+      headers:
+        stsSeconds: 31536000
+        contentTypeNosniff: true
+        frameDeny: true
+        referrerPolicy: no-referrer
+    cenoszukacz-cache:
+      headers:
+        customResponseHeaders:
+          Cache-Control: no-cache
+    cenoszukacz-search-rate:
+      rateLimit:
+        average: 20
+        period: 1m
+        burst: 10
+    cenoszukacz-search-concurrency:
+      inFlightReq:
+        amount: 4
+        sourceCriterion:
+          ipStrategy:
+            ipv6Subnet: 64

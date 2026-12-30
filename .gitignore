@@ -1,0 +1,21 @@
+# Sekrety i lokalna konfiguracja
+/.private/
+.env
+.env.*
+!.env.example
+config.local.php
+
+# Prywatny kontekst i lokalne ustawienia narzedzi
+STATUS.md
+CLAUDE.md
+.claude/
+
+# Artefakty wdrozeniowe i pliki tymczasowe
+*.log
+*.tmp
+
+# System / edytory
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

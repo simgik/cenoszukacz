@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CenoSzukacz - kup najtaniej bez śledzenia</title>
+<meta name="description" content="Darmowa porównywarka cen. Wpisz nazwę produktu lub kod kreskowy i zobacz najtańsze oferty z polskich sklepów. Bez logowania i bez śledzenia.">
+<link rel="canonical" href="https://cenoszukacz.maszmnie.pl/">
+<meta name="theme-color" content="#0d0d0d">
+<meta name="robots" content="index, follow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; font-src 'self'; img-src 'self' data: https:; object-src 'none'; base-uri 'none'; form-action 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'">
+
+<!-- ── Open Graph (Facebook, LinkedIn, Discord, Slack…) ── -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CenoSzukacz">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:url" content="https://cenoszukacz.maszmnie.pl/">
+<meta property="og:title" content="CenoSzukacz – porównaj ceny w polskich sklepach">
+<meta property="og:description" content="Najtańsze oferty z polskich sklepów. Wpisz nazwę produktu lub kod kreskowy. Bez logowania i bez śledzenia.">
+<meta property="og:image" content="https://cenoszukacz.maszmnie.pl/assets/img/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CenoSzukacz – porównywarka cen w polskich sklepach">
+
+<!-- ── Twitter / X ── -->
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- ── Favicon: inline SVG (lupa), zero zewnętrznych requestów ── -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='6'%20fill='%230d0d0d'/%3E%3Ccircle%20cx='14'%20cy='14'%20r='7'%20fill='none'%20stroke='%23f98100'%20stroke-width='3'/%3E%3Cline%20x1='19'%20y1='19'%20x2='26'%20y2='26'%20stroke='%23f98100'%20stroke-width='3'%20stroke-linecap='round'/%3E%3C/svg%3E">
+
+<style>
+  @font-face {
+    font-family: 'Barlow';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('assets/fonts/barlow-400-latin-ext.woff2') format('woff2');
+    unicode-range: U+0100-024F, U+1E00-1EFF, U+20A0-20CF;
+  }
+  @font-face {
+    font-family: 'Barlow';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('assets/fonts/barlow-400-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122;
+  }
+  @font-face {
+    font-family: 'Barlow';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('assets/fonts/barlow-500-latin-ext.woff2') format('woff2');
+    unicode-range: U+0100-024F, U+1E00-1EFF, U+20A0-20CF;
+  }
+  @font-face {
+    font-family: 'Barlow';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('assets/fonts/barlow-500-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122;
+  }
+  @font-face {
+    font-family: 'Barlow Condensed';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('assets/fonts/barlow-condensed-400-latin-ext.woff2') format('woff2');
+    unicode-range: U+0100-024F, U+1E00-1EFF, U+20A0-20CF;
+  }
+  @font-face {
+    font-family: 'Barlow Condensed';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('assets/fonts/barlow-condensed-400-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122;
+  }
+  @font-face {
+    font-family: 'Barlow Condensed';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('assets/fonts/barlow-condensed-600-latin-ext.woff2') format('woff2');
+    unicode-range: U+0100-024F, U+1E00-1EFF, U+20A0-20CF;
+  }
+  @font-face {
+    font-family: 'Barlow Condensed';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('assets/fonts/barlow-condensed-600-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122;
+  }
+  @font-face {
+    font-family: 'Barlow Condensed';
+    font-style: normal;
+    font-weight: 800;
+    font-display: swap;
+    src: url('assets/fonts/barlow-condensed-800-latin-ext.woff2') format('woff2');
+    unicode-range: U+0100-024F, U+1E00-1EFF, U+20A0-20CF;
+  }
+  @font-face {
+    font-family: 'Barlow Condensed';
+    font-style: normal;
+    font-weight: 800;
+    font-display: swap;
+    src: url('assets/fonts/barlow-condensed-800-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+
+  :root {
+    --bg:        #0d0d0d;
+    --surface:   #161616;
+    --border:    #2a2a2a;
+    --accent:    #f98100;
+    --accent2:   #ff4d1c;
+    --text:      #f0f0f0;
+    --muted:     #8c8c8c;
+    --card-bg:   #1a1a1a;
+    --radius:    4px;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  header {
+    padding: 2rem 2rem 1.65rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  .logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    letter-spacing: -0.02em;
+    line-height: 1;
+    color: var(--text);
+  }
+  .logo span {
+    color: var(--accent);
+  }
+  /* eyebrow + wordmark + akcentowy pasek (układ jak na obrazku OG) */
+  .brand-block {
+    position: relative;
+    padding-left: 1.5rem;
+  }
+  .brand-home {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    width: fit-content;
+    cursor: pointer;
+  }
+  .brand-home:hover .brand-block { opacity: 0.82; }
+  .brand-home:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 8px;
+  }
+  .brand-block::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.35rem;
+    bottom: 0.15rem;
+    width: 6px;
+    background: var(--accent);
+    border-radius: 3px;
+  }
+  .eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text);
+    margin-bottom: 0.1rem;
+  }
+  .eyebrow .accent-word { color: var(--accent); }
+  .lead {
+    margin-top: 0.75rem;
+    padding-left: 1.5rem;
+    max-width: 640px;
+    color: #aaa;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  /* ── SEARCH BOX ── */
+  .search-wrap {
+    max-width: 860px;
+    margin: 1.6rem auto 1.1rem;
+    padding: 0 2rem;
+  }
+  .search-label {
+    display: block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 1.5rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+  .search-row {
+    display: flex;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .search-row:focus-within {
+    border-color: var(--accent);
+  }
+  #searchInput {
+    flex: 1;
+    background: var(--surface);
+    color: var(--text);
+    border: none;
+    outline: none;
+    padding: 1rem 1.2rem;
+    font-family: 'Barlow', sans-serif;
+    font-size: 1rem;
+    min-width: 0;
+  }
+  #searchInput::-webkit-search-cancel-button { display: none; }
+  #clearBtn {
+    background: var(--surface);
+    color: var(--muted);
+    border: none;
+    padding: 0 0.9rem;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  #clearBtn:hover { color: var(--text); }
+  #searchBtn {
+    background: #fff;
+    color: #000;
+    border: none;
+    padding: 0 1.8rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  #searchBtn:hover  { background: #e6e6e6; }
+  #searchBtn:active { transform: scale(0.97); }
+  #searchBtn:disabled { background: #555; color: #888; cursor: not-allowed; }
+
+  /* Kupon VIP: ten sam kształt co na stronie /premium. */
+  .coupon {
+    --notch: 0.55rem;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    margin-top: 1rem;
+    background: #261a0e;
+    color: var(--text);
+    text-decoration: none;
+    border-radius: var(--radius);
+    -webkit-mask: radial-gradient(var(--notch) at 0 50%, #0000 97%, #000) 0 0 / 51% 100% no-repeat,
+      radial-gradient(var(--notch) at 100% 50%, #0000 97%, #000) 100% 0 / 51% 100% no-repeat;
+    mask: radial-gradient(var(--notch) at 0 50%, #0000 97%, #000) 0 0 / 51% 100% no-repeat,
+      radial-gradient(var(--notch) at 100% 50%, #0000 97%, #000) 100% 0 / 51% 100% no-repeat;
+  }
+  .coupon-stub {
+    display: grid;
+    place-items: center;
+    padding: 0.5rem 0.9rem 0.5rem 1.3rem;
+    background: var(--accent);
+    color: #111;
+    border-right: 2px dashed #261a0e;
+    font: 800 1.6rem/1 'Barlow Condensed', sans-serif;
+  }
+  .coupon-body { padding: 0.6rem 1.4rem 0.65rem 0.9rem; line-height: 1.3; }
+  .coupon-body strong { display: block; font: 800 1.2rem/1.15 'Barlow Condensed', sans-serif; }
+  .coupon-action { color: var(--accent); text-decoration: underline; text-underline-offset: 0.15em; }
+  .coupon:hover .coupon-action { color: #ffa43e; }
+  .coupon-note { margin-top: 0.4rem; color: #bbb; font-size: 0.8rem; }
+  .coupon-note a { color: inherit; }
+  .recent {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.65rem;
+    font-size: 0.85rem;
+    color: #bbb;
+  }
+  .recent button {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.25rem 0.6rem;
+    font: inherit;
+    cursor: pointer;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .recent button:hover { border-color: var(--accent); }
+
+  /* ── STATUS / LOADER ── */
+  #status {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    color: #ddd;
+    font-size: 0.95rem;
+  }
+  .error-msg {
+    color: var(--accent2);
+    font-size: 0.9rem;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--accent2);
+    border-radius: var(--radius);
+    background: rgba(255,77,28,0.07);
+  }
+
+  /* ── RESULTS HEADER ── */
+  #resultsHeader {
+    max-width: 860px;
+    margin: 1rem auto 0.65rem;
+    padding: 0 2rem;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.2rem 0.65rem;
+  }
+  #resultsHeader:not([hidden]) { display: flex; }
+  .results-count {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 1.4rem;
+    color: var(--accent);
+  }
+  .results-query {
+    color: var(--muted);
+    font-size: 0.85rem;
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+  .intl {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 0.5rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  .intl input { accent-color: var(--accent); width: 1rem; height: 1rem; margin: 0; }
+  #shopFilter {
+    margin-left: auto;
+    max-width: 100%;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.35rem 0.5rem;
+    font: inherit;
+    font-size: 0.85rem;
+  }
+
+  /* ── RESULTS LIST ── */
+  #results {
+    max-width: 860px;
+    margin: 0 auto 3rem;
+    padding: 0 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  #results:empty { display: none; }
+
+  .result-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    display: grid;
+    grid-template-columns: 72px 1fr auto;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.9rem 1.1rem;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.15s, background 0.15s, transform 0.1s;
+    position: relative;
+  }
+  .result-card:hover {
+    border-color: #444;
+    background: #1f1f1f;
+    transform: translateX(3px);
+  }
+  .offer-alert {
+    margin: -0.3rem 0 0.2rem;
+    justify-self: end;
+    color: var(--accent);
+    padding: 0.3rem 0.5rem;
+  }
+  .result-card.cheapest {
+    border-color: var(--accent);
+    background: rgba(249,129,0,0.04);
+  }
+  .result-card.cheapest::before {
+    content: '★ NAJTAŃSZY';
+    position: absolute;
+    top: -1px; left: -1px;
+    background: var(--accent);
+    color: #000;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    padding: 0.1rem 0.5rem;
+    border-radius: var(--radius) 0 var(--radius) 0;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .thumb {
+    width: 64px; height: 64px;
+    object-fit: contain;
+    border-radius: 2px;
+    background: #222;
+    flex-shrink: 0;
+  }
+  .thumb-placeholder {
+    width: 64px; height: 64px;
+    background: #222;
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #444;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+  }
+  .card-body { min-width: 0; }
+  .card-title {
+    font-size: 0.92rem;
+    font-weight: 500;
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .card-meta {
+    margin-top: 0.35rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+  .card-source {
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-family: 'Barlow Condensed', sans-serif;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .card-rating {
+    font-size: 0.72rem;
+    color: #aaa;
+  }
+  .card-price {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 1.35rem;
+    color: var(--text);
+    white-space: nowrap;
+    text-align: right;
+  }
+  .cheapest .card-price { color: var(--accent); }
+  .card-arrow {
+    font-size: 1rem;
+    color: var(--muted);
+    margin-left: 0.4rem;
+  }
+
+
+  /* ── AUTO-REKLAMY / POWIERZCHNIE REKLAMOWE ── */
+  .contact-grid {
+    max-width: 860px;
+    margin: 2rem auto;
+    padding: 0 2rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+  .contact-card-feature { grid-column: 1 / -1; }
+  .contact-card {
+    min-height: 72px;
+    border: 1px dashed rgba(249, 129, 0, 0.5);
+    border-radius: var(--radius);
+    background:
+      linear-gradient(135deg, rgba(249, 129, 0, 0.08), transparent 62%),
+      var(--surface);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    padding: 1rem;
+    text-align: center;
+  }
+  .contact-card-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.00rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .contact-card-copy {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .contact-card-copy a {
+    color: var(--text);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+  .contact-card-copy a:hover { color: var(--accent); }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.75rem;
+    color: #888;
+    letter-spacing: 0.05em;
+  }
+  footer a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  footer a:hover { text-decoration: underline; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 520px) {
+    header { padding: 1.55rem 1.15rem 1.15rem; }
+    .search-wrap, #status, #resultsHeader, #results { padding-inline: 1.15rem; }
+    .search-label { font-size: 1.22rem; letter-spacing: 0.09em; }
+    .result-card { grid-template-columns: 52px 1fr auto; gap: 0.7rem; padding: 0.8rem; }
+    .thumb, .thumb-placeholder { width: 52px; height: 52px; }
+    .card-price { font-size: 1.1rem; }
+    #searchBtn { padding: 0 1rem; font-size: 0.9rem; }
+    .contact-grid { padding-inline: 1.15rem; }
+    .contact-card { min-height: 64px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="brand-home" href="/" title="Wróć do strony głównej" aria-label="CenoSzukacz — wróć do strony głównej">
+      <div class="brand-block">
+        <p class="eyebrow"><span class="accent-word">Niezależna</span> porównywarka cen</p>
+        <h1 class="logo">Ceno<span>Szukacz</span></h1>
+      </div>
+    </a>
+    <p class="lead">Porównaj ceny w polskich sklepach.</p>
+  </div>
+</header>
+
+<main>
+
+  <form class="search-wrap" id="searchForm" role="search" method="post" action="search.php">
+    <label class="search-label" for="searchInput">Nazwa produktu lub kod kreskowy</label>
+    <div class="search-row">
+      <input
+        type="search"
+        id="searchInput"
+        name="q"
+        autocomplete="off"
+        spellcheck="false"
+        enterkeyhint="search"
+        maxlength="200"
+      >
+      <button id="clearBtn" type="button" aria-label="Wyczyść pole" hidden>×</button>
+      <button id="searchBtn" type="submit">Sprawdź</button>
+    </div>
+    <label class="intl"><input type="checkbox" id="intl" data-store="cenoIntl"> Pokaż również oferty z AliExpress i Temu</label>
+    <label class="intl"><input type="checkbox" id="plShops" data-store="cenoPl"> Pokaż również oferty z Allegro, OLX i Ceneo</label>
+    <div class="recent" id="recent" hidden></div>
+    <a class="coupon" href="/premium">
+      <span class="coupon-stub" aria-hidden="true">VIP</span>
+      <span class="coupon-body">
+        <strong id="couponTitle">Wersja premium</strong>
+        <span class="coupon-action" id="couponAction">Masz kod VIP? Kliknij tu</span>
+      </span>
+    </a>
+    <p class="coupon-note" id="couponNote">Nie masz kodu? <a href="mailto:marcin@maszmnie.pl?subject=Kod%20VIP%20do%20CenoSzukacza">Skontaktuj się z nami</a></p>
+  </form>
+
+  <div id="status" aria-live="polite"></div>
+  <div id="resultsHeader" aria-live="polite" hidden>
+    <span class="results-count" id="resultsCount"></span>
+    <span class="results-query" id="resultsQuery"></span>
+    <select id="shopFilter" aria-label="Pokaż oferty ze sklepu" hidden></select>
+  </div>
+  <div id="results"></div>
+
+  <section class="contact-grid" aria-label="Kontakt dla firm">
+    <div class="contact-card contact-card-feature">
+      <span class="contact-card-label">Miejsce na reklamę</span>
+      <span class="contact-card-copy"><a href="mailto:marcin@maszmnie.pl">Kontakt reklamowy</a></span>
+    </div>
+    <div class="contact-card">
+      <span class="contact-card-label">Miejsce na reklamę</span>
+    </div>
+    <div class="contact-card">
+      <span class="contact-card-label">Miejsce na reklamę</span>
+    </div>
+  </section>
+</main>
+
+<footer>
+    <p>&copy; 2026 <a href="https://maszmnie.pl">maszmnie.pl</a> &nbsp;·&nbsp; wszelkie prawa zastrzeżone</p>
+    <p><a href="mailto:marcin@maszmnie.pl">Zgłoś problem lub pomysł</a> &nbsp;·&nbsp; <a href="/regulamin.html">Regulamin i prywatność</a></p>
+</footer>
+
+<script>
+  const form = document.getElementById('searchForm');
+  const input = document.getElementById('searchInput');
+  const button = document.getElementById('searchBtn');
+  const status = document.getElementById('status');
+  const results = document.getElementById('results');
+  const resultsHeader = document.getElementById('resultsHeader');
+  const count = document.getElementById('resultsCount');
+  const query = document.getElementById('resultsQuery');
+  const plural = new Intl.PluralRules('pl');
+  const clear = document.getElementById('clearBtn');
+  const shopFilter = document.getElementById('shopFilter');
+  const extras = { intl: document.getElementById('intl'), pl: document.getElementById('plShops') };
+  Object.values(extras).forEach(box => {
+    box.checked = localStorage.getItem(box.dataset.store) === '1';
+    box.addEventListener('change', () => {
+      localStorage.setItem(box.dataset.store, box.checked ? '1' : '');
+      if (!resultsHeader.hidden && input.value.trim()) form.requestSubmit();
+    });
+  });
+  const recent = document.getElementById('recent');
+  const HISTORY_DAYS = 30;
+  let lastSearch = null;
+  let premium = false;
+
+  input.addEventListener('input', () => { clear.hidden = !input.value; });
+  clear.addEventListener('click', () => {
+    input.value = '';
+    clear.hidden = true;
+    input.focus();
+  });
+
+  // Warianty strony: dzis, miesiac, przerwa, awaria.
+  function pause(page, reason = '') {
+    const url = '/przerwa.php?p=' + encodeURIComponent(page) + (reason ? '#' + encodeURIComponent(reason) : '');
+    // Limit dzienny: „Wstecz” wraca do wyszukiwarki. Przy przerwie wracałby w pętlę.
+    if (page === 'dzis') location.assign(url); else location.replace(url);
+  }
+
+  fetch('search.php?status=1', { cache: 'no-store', signal: AbortSignal.timeout(5000) })
+    .then(async response => {
+      const data = await response.json().catch(() => null);
+      if (data?.down || response.status >= 500) pause(data?.down || 'awaria', data?.reason || 'Server error');
+      for (const [only, box] of Object.entries(extras)) {
+        if (data?.[only] !== false) continue;
+        box.checked = false;
+        box.closest('label').hidden = true;
+      }
+    })
+    .catch(() => {});
+
+  const premiumReady = fetch('/premium.php?status=1', { cache: 'no-store', signal: AbortSignal.timeout(2500) })
+    .then(response => response.ok ? response.json() : null)
+    .then(data => {
+      fillAds(data?.ads || [], data?.premium);
+      if (!data?.premium) return;
+      premium = true;
+      document.getElementById('couponTitle').textContent = 'Twoje Premium';
+      document.getElementById('couponAction').textContent = data.unread > 0
+        ? 'Nowe alerty cenowe: ' + data.unread
+        : 'Zobacz alerty i historię';
+      document.getElementById('couponNote').hidden = true;
+      renderRecent();
+    })
+    .catch(() => fillAds([], false));
+
+  // Puste pole: gość widzi miejsce na reklamę, osoba z kodem nie widzi nic.
+  function fillAds(texts, isPremium) {
+    const cards = [...document.querySelectorAll('.contact-card')];
+    cards.forEach((card, index) => {
+      const text = typeof texts[index] === 'string' ? texts[index].trim() : '';
+      card.hidden = !text && isPremium;
+      if (!text) return;
+      const copy = document.createElement('span');
+      copy.className = 'contact-card-copy';
+      for (const part of text.split(/(https:\/\/\S+)/)) {
+        if (!part.startsWith('https://')) { copy.append(part); continue; }
+        const link = document.createElement('a');
+        link.href = part;
+        link.rel = 'noopener noreferrer';
+        link.textContent = part.replace('https://', '');
+        copy.append(link);
+      }
+      card.replaceChildren(copy);
+    });
+    document.querySelector('.contact-grid').hidden = cards.every(card => card.hidden);
+  }
+
+  // Historia Premium jest tylko w tej przeglądarce.
+  function readHistory() {
+    try {
+      const saved = JSON.parse(localStorage.getItem('cenoHistory') || '[]');
+      return saved.filter(item => item?.q && item.t > Date.now() - HISTORY_DAYS * 864e5);
+    } catch {
+      return [];
+    }
+  }
+
+  function remember(text) {
+    try {
+      const rest = readHistory().filter(item => item.q !== text);
+      localStorage.setItem('cenoHistory', JSON.stringify([{ q: text, t: Date.now() }, ...rest].slice(0, 100)));
+    } catch {}
+    renderRecent();
+  }
+
+  function renderRecent() {
+    const items = readHistory().slice(0, 8).map(({ q }) => {
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.textContent = q;
+      item.addEventListener('click', () => search(q));
+      return item;
+    });
+    recent.replaceChildren('Ostatnio:', ...items);
+    recent.hidden = !items.length;
+  }
+
+  function search(text) {
+    input.value = text;
+    clear.hidden = false;
+    form.requestSubmit();
+  }
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const text = input.value.trim();
+    if (button.disabled || !text) return;
+
+    results.replaceChildren();
+    resultsHeader.hidden = true;
+    shopFilter.hidden = true;
+    form.setAttribute('aria-busy', 'true');
+    button.disabled = true;
+    status.textContent = 'Szukam ofert…';
+
+    const ask = only => fetch(form.action, {
+      method: 'POST',
+      headers: { Accept: 'application/json' },
+      body: new URLSearchParams({ q: text, only })
+    });
+    const extraReqs = Object.entries(extras).filter(([, box]) => box.checked)
+      .map(([only]) => ask(only).then(response => response.json()).catch(() => null));
+
+    try {
+      const response = await ask('');
+      const data = await response.json().catch(() => null);
+      const page = data?.down || { daily_limit: 'dzis', upstream_budget: 'miesiac' }[data?.reason];
+      if (page) {
+        pause(page, data.down ? data.reason : '');
+        return;
+      }
+      if (!response.ok || !data || data.error) {
+        showError(data?.error || (response.status === 429
+          ? 'Za dużo żądań. Odczekaj chwilę i spróbuj ponownie.'
+          : 'Wyszukiwanie jest chwilowo niedostępne. Spróbuj ponownie.'));
+        return;
+      }
+
+      await premiumReady;
+      const show = offers => {
+        offers.sort((a, b) => parsePrice(a.price) - parsePrice(b.price));
+        lastSearch = { text, offers };
+        fillShopFilter(offers);
+        renderOffers(text, offers);
+      };
+      let offers = toOffers(data);
+      if (extraReqs.length) {
+        if (offers.length) show(offers);
+        status.textContent = 'Dokładam oferty z kolejnych sklepów…';
+        for (const extra of await Promise.all(extraReqs)) offers = [...offers, ...toOffers(extra)];
+      }
+      if (!offers.length) {
+        results.replaceChildren();
+        resultsHeader.hidden = true;
+        status.textContent = data.barcode
+          ? 'Brak ofert z potwierdzonym kodem ' + data.barcode + '. Spróbuj wyszukać nazwę produktu.'
+          : 'Brak ofert dla „' + text + '”. Spróbuj innej nazwy lub sprawdź kod kreskowy.';
+        return;
+      }
+
+      if (premium) remember(text);
+      status.textContent = (await Promise.all(extraReqs)).some(extra => extra?.reason === 'daily_limit')
+        ? 'Dzisiejszy limit dla dodatkowych sklepów jest wykorzystany. Wrócą jutro.'
+        : '';
+      show(offers);
+    } catch {
+      showError('Błąd połączenia. Spróbuj ponownie.');
+    } finally {
+      button.disabled = false;
+      form.setAttribute('aria-busy', 'false');
+    }
+  });
+
+  try {
+    const saved = sessionStorage.getItem('cenoQuery');
+    sessionStorage.removeItem('cenoQuery');
+    if (saved) search(saved);
+  } catch {}
+
+  function toOffers(data) {
+    return Array.isArray(data?.results)
+      ? data.results.filter(offer => offer?.title && offer.price && isHttpUrl(offer.link))
+      : [];
+  }
+
+  function fillShopFilter(offers) {
+    const shops = [...new Set(offers.map(offer => offer.source).filter(Boolean))].sort();
+    shopFilter.replaceChildren(new Option('Wszystkie sklepy', ''), ...shops.map(shop => new Option(shop, shop)));
+    shopFilter.hidden = shops.length < 2;
+  }
+
+  shopFilter.addEventListener('change', () => {
+    const { text, offers } = lastSearch;
+    renderOffers(text, shopFilter.value ? offers.filter(offer => offer.source === shopFilter.value) : offers);
+  });
+
+  function renderOffers(text, offers) {
+    results.replaceChildren();
+    const labels = { one: 'oferta', few: 'oferty', many: 'ofert' };
+    count.textContent = offers.length + ' ' + labels[plural.select(offers.length)];
+    query.textContent = 'dla „' + text + '”';
+
+    for (const offer of offers) {
+      results.append(offerCard(offer, offer === lastSearch?.offers[0]));
+      if (premium) results.append(offerAlertLink(text, offer));
+    }
+    resultsHeader.hidden = false;
+  }
+
+  function offerCard(offer, cheapest) {
+    const card = document.createElement('a');
+    card.className = cheapest ? 'result-card cheapest' : 'result-card';
+    card.href = offer.link;
+    card.target = '_blank';
+    card.rel = 'noopener noreferrer';
+    const thumb = isHttpUrl(offer.thumbnail)
+      ? '<img class="thumb" src="' + escapeHtml(offer.thumbnail) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">'
+      : '<div class="thumb-placeholder" aria-hidden="true">📦</div>';
+    const rating = offer.rating && offer.reviews
+      ? '<span class="card-rating">★ ' + escapeHtml(offer.rating) + ' (' + escapeHtml(offer.reviews) + ')</span>'
+      : '';
+    card.innerHTML = thumb + `
+      <div class="card-body">
+        <div class="card-title">${escapeHtml(offer.title)}</div>
+        <div class="card-meta"><span class="card-source">${escapeHtml(offer.source)}</span>${rating}</div>
+      </div>
+      <div class="card-price">${escapeHtml(offer.price)}<span class="card-arrow" aria-hidden="true">›</span></div>`;
+    return card;
+  }
+
+  function offerAlertLink(query, offer) {
+    const link = document.createElement('a');
+    link.className = 'offer-alert';
+    link.href = '/premium';
+    link.textContent = 'Ustaw alert';
+    link.setAttribute('aria-label', 'Ustaw alert: ' + offer.title);
+    link.addEventListener('click', () => {
+      try {
+        sessionStorage.setItem('cenoAlertOffer', JSON.stringify({ query, offer_url: offer.link, title: offer.title }));
+      } catch {}
+    });
+    return link;
+  }
+
+  function showError(message) {
+    const box = document.createElement('div');
+    box.className = 'error-msg';
+    box.textContent = message;
+    status.replaceChildren(box);
+  }
+
+  function parsePrice(price) {
+    const raw = String(price).replace(/[^\d,.]/g, '');
+    const decimal = raw.match(/[,.](\d{1,2})$/);
+    const whole = (decimal ? raw.slice(0, decimal.index) : raw).replace(/[,.]/g, '');
+    return whole ? Number(whole + (decimal ? '.' + decimal[1] : '')) : Infinity;
+  }
+
+  function isHttpUrl(url) {
+    try {
+      return ['http:', 'https:'].includes(new URL(url).protocol);
+    } catch {
+      return false;
+    }
+  }
+
+  function escapeHtml(value) {
+    return String(value ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+</script>
+
+</body>
+</html>
